@@ -79,7 +79,7 @@
 &kp TAB         &kp Q          &kp W         &kp E          &kp R          &kp T                                     &kp Y           &kp U          &kp I                    &kp O         &kp P          &kp BSPC
 &kp LCTRL       &kp A    &kp S   &kp D   &kp F   &kp G                                     &kp H           &kp J   &kp K             &kp L   &kp SEMI &kp SQT
 &kp LEFT_SHIFT  &kp Z          &kp X         &kp C          &kp V          &kp B              &none         &none    &kp N           &kp M          &kp COMMA                &kp DOT       &kp FSLH       &kp RIGHT_SHIFT
-&none           &none          &none         &kp LGUI       &mo SYM        &lt MOUSE SPACE                           &lt FN ENTER    &mo NUM        &mt RIGHT_ALT F8         &none         &none          &none
+&none           &none          &none         &kp LGUI       &mo SYM        &lt MOUSE SPACE                           &lt FN ENTER    &mo NUM        &mt RIGHT_ALT F18        &none         &none          &none
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_enc>;
