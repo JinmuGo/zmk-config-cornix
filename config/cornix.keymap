@@ -33,11 +33,30 @@
             bindings = <&kp LCTRL>, <&kp ESC>;
         };
 
+        option_input: option_input {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&kp>, <&ctrl_space_tap>;
+        };
+
         scroll_enc: scroll_encoder {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
             bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
             tap-ms = <30>;
+        };
+    };
+
+    macros {
+        ctrl_space_tap: ctrl_space_tap {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings = <&macro_press &kp LCTRL>, <&macro_wait_time 0>, <&macro_tap &kp SPACE>,
+                       <&macro_release &kp LCTRL>;
         };
     };
 
@@ -79,7 +98,7 @@
 &kp TAB         &kp Q          &kp W         &kp E          &kp R          &kp T                                     &kp Y           &kp U          &kp I                    &kp O         &kp P          &kp BSPC
 &kp LCTRL       &kp A    &kp S   &kp D   &kp F   &kp G                                     &kp H           &kp J   &kp K             &kp L   &kp SEMI &kp SQT
 &kp LEFT_SHIFT  &kp Z          &kp X         &kp C          &kp V          &kp B              &none         &none    &kp N           &kp M          &kp COMMA                &kp DOT       &kp FSLH       &kp RIGHT_SHIFT
-&none           &none          &none         &kp LGUI       &mo SYM        &lt MOUSE SPACE                           &lt FN ENTER    &mo NUM        &mt RIGHT_ALT LC(SPACE)  &none         &none          &none
+&none           &none          &none         &kp LGUI       &mo SYM        &lt MOUSE SPACE                           &lt FN ENTER    &mo NUM        &option_input RIGHT_ALT 0  &none         &none          &none
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_enc>;
