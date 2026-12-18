@@ -47,7 +47,7 @@ layers:
   - {t: '$$mdi:keyboard-space$$', h: mouse}
   - {t: '$$mdi:keyboard-return$$', h: Fn}
   - NUMBER
-  - {t: '&ctrl_space_tap', h: '$$mdi:apple-keyboard-option$$'}
+  - {t: F18, h: '$$mdi:apple-keyboard-option$$'}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
