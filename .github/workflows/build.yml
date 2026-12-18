@@ -2,6 +2,7 @@ name: Build ZMK firmware
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "config/**"
       - "boards/**"
@@ -12,6 +13,7 @@ on:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@4de313367288aad5aeaa1243890e40dc813f7008
   draw:
     if: github.ref == 'refs/heads/main'
